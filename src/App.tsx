@@ -1058,7 +1058,7 @@ function Footer({ onNavigate }: any) {
   return (
     <footer className="relative z-10 border-t border-[#1E222A] bg-[#08090A]">
 
-      <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-2 sm:px-8 lg:px-10">
 
         {/* FOUR COLUMN LAYOUT */}
         <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
