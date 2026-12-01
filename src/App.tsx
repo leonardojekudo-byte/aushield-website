@@ -1056,170 +1056,214 @@ function Navbar({ currentRoute, onNavigate }) {
 
 function Footer({ onNavigate }: any) {
   return (
-    <footer className="relative z-10 border-t border-[#22262F] bg-[#08090A]">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10">
+    <footer className="relative z-10 border-t border-[#1E222A] bg-[#08090A]">
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-10">
+      <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-10">
 
-          {/* BRAND & PARENT COMPANY */}
-          <div className="min-w-0 text-left">
-            
+        {/* FOUR COLUMN LAYOUT */}
+        <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
 
-            <div className="mt-7 rounded-xl border border-[#22262F] bg-[#0E1013] p-5">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8E96A4] uppercase">
-                Parent Company
-              </p>
+          {/* COLUMN 1: AUSHIELD */}
+          <div className="lg:col-span-3" text-left>
 
-              <p className="mt-2 text-sm font-semibold leading-6 text-white">
-                {OFFICIAL_CONTACT.parentCompany}
-              </p>
+          
 
-              <p className="mt-2 text-xs italic leading-6 text-[#A4ACB9]">
-                “{OFFICIAL_CONTACT.parentMotto}”
+            <div className="mt-4 border-t border-[#1E222A] pt-3">
+
+              <p className="text-xs leading-5 text-[#8E96A4]">
+                A specialised technology brand under
               </p>
 
               <a
                 href={OFFICIAL_CONTACT.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 break-all text-xs font-medium text-[#F97316] hover:underline"
+                className="inline-flex items-center gap-1 text-xs text-[#A4ACB9] underline underline-offset-4 transition-colors hover:text-[#F97316]"
               >
-                <span>Visit Parent Company</span>
+                {OFFICIAL_CONTACT.parentCompany}
                 <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
+
             </div>
+
           </div>
 
-          {/* ACTIVE SERVICES */}
-          <div className="min-w-0 text-left">
-            <h3 className="text-sm font-bold tracking-[0.12em] text-white uppercase">
-              Active Services
+
+          {/* COLUMN 2: SERVICES */}
+          <div className="lg:col-span-3" text-left>
+
+            <h3 className="text-sm font-bold uppercase tracking-wide text-white">
+              Services
             </h3>
 
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-5 space-y-3">
+
               {ACTIVE_SERVICES.map((svc) => (
                 <li key={svc.slug}>
+
                   <button
                     type="button"
                     onClick={() => onNavigate(svc.path)}
-                    className="text-left text-sm leading-6 text-[#A4ACB9] transition-colors hover:text-[#F97316]"
+                    className="text-left text-sm leading-5 text-[#A4ACB9] transition-colors hover:text-[#F97316]"
                   >
                     {svc.shortTitle}
                   </button>
+
                 </li>
               ))}
 
-              <li className="pt-2">
-                <p className="text-sm text-[#A4ACB9]">
-                  Cybersecurity
-                </p>
+              <li className="pt-1">
 
-                <span className="mt-2 inline-block rounded border border-[#343A46] bg-[#14171C] px-3 py-2 text-[10px] font-semibold leading-4 tracking-wide text-[#A4ACB9] uppercase">
-                  Future Expansion / Coming Soon
-                </span>
+                <div className="flex flex-wrap items-left gap-2">
+
+                  <span className="text-sm text-[#A4ACB9]">
+                    Cybersecurity
+                  </span>
+
+                  <span className="rounded border border-[#262B35] bg-[#0E1013] px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-[#F97316]">
+                    Coming Soon
+                  </span>
+
+                </div>
+
               </li>
+
             </ul>
+
           </div>
 
-          {/* COMPANY NAVIGATION */}
-          <div className="min-w-0 text-left">
-            <h3 className="text-sm font-bold tracking-[0.12em] text-white uppercase">
+
+          {/* COLUMN 3: COMPANY */}
+          <div className="lg:col-span-3">
+
+            <h3 className="text-sm font-bold uppercase tracking-wide text-white">
               Company
             </h3>
 
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-5 space-y-3">
+
               {[
                 { label: 'About AUSHIELD', path: '/about' },
-                { label: 'Solutions', path: '/solutions' },
+                { label: 'Digital Solutions', path: '/solutions' },
                 { label: 'Our Process', path: '/process' },
-                { label: 'Insights', path: '/insights' },
+                { label: 'Insights & Articles', path: '/insights' },
                 { label: 'Contact Us', path: '/contact' },
                 { label: 'Privacy Policy', path: '/privacy-policy' },
                 { label: 'Terms & Conditions', path: '/terms-and-conditions' },
               ].map((link) => (
+
                 <li key={link.path}>
+
                   <button
                     type="button"
                     onClick={() => onNavigate(link.path)}
-                    className="text-left text-sm leading-6 text-[#A4ACB9] transition-colors hover:text-[#F97316]"
+                    className="text-left text-sm leading-5 text-[#A4ACB9] transition-colors hover:text-[#F97316]"
                   >
                     {link.label}
                   </button>
+
                 </li>
+
               ))}
+
             </ul>
+
           </div>
 
-          {/* OFFICIAL CONTACT */}
-          <div className="min-w-0 text-left">
-            <h3 className="text-sm font-bold tracking-[0.12em] text-white uppercase">
-              Official Contact
+
+          {/* COLUMN 4: DIRECT CONTACT */}
+          <div className="lg:col-span-3" text-left>
+
+            <h3 className="text-sm font-bold uppercase tracking-wide text-white">
+              Direct Contact
             </h3>
 
-            <div className="mt-6 space-y-6">
+            <div className="mt-5 space-y-4">
 
-              <div>
-                <p className="mb-2 text-xs font-medium text-[#8E96A4]">
-                  Email Address
-                </p>
+              {/* EMAIL */}
+              <a
+                href={`mailto:${OFFICIAL_CONTACT.email}`}
+                className="flex items-start gap-3 text-sm text-[#A4ACB9] transition-colors hover:text-[#F97316]"
+              >
 
-                <a
-                  href={`mailto:${OFFICIAL_CONTACT.email}`}
-                  className="block break-all text-sm font-semibold leading-6 text-white transition-colors hover:text-[#F97316]"
-                >
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />
+
+                <span className="min-w-0 break-all leading-5">
                   {OFFICIAL_CONTACT.email}
-                </a>
-              </div>
+                </span>
 
-              <div>
-                <p className="mb-2 text-xs font-medium text-[#8E96A4]">
-                  Phone Number
-                </p>
+              </a>
 
-                <a
-                  href={OFFICIAL_CONTACT.phoneHref}
-                  className="text-sm font-semibold text-white transition-colors hover:text-[#F97316]"
-                >
+
+              {/* PHONE */}
+              <a
+                href={OFFICIAL_CONTACT.phoneHref}
+                className="flex items-center gap-3 text-sm text-[#A4ACB9] transition-colors hover:text-[#F97316]"
+              >
+
+                <Phone className="h-4 w-4 shrink-0 text-[#F97316]" />
+
+                <span className="leading-5">
                   {OFFICIAL_CONTACT.phoneDisplay}
-                </a>
-              </div>
+                </span>
 
-              <div>
-                <p className="mb-2 text-xs font-medium text-[#8E96A4]">
-                  WhatsApp
-                </p>
+              </a>
 
-                <a
-                  href={OFFICIAL_CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#F97316] transition-colors hover:text-white"
-                >
-                  <span>{OFFICIAL_CONTACT.phoneDisplay}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" />
-                </a>
-              </div>
+
+              {/* WHATSAPP */}
+              <a
+                href={OFFICIAL_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-[#A4ACB9] transition-colors hover:text-[#F97316]"
+              >
+
+                <MessageSquare className="h-4 w-4 shrink-0 text-[#F97316]" />
+
+                <span className="leading-5">
+                  WhatsApp: {OFFICIAL_CONTACT.phoneDisplay}
+                </span>
+
+              </a>
 
             </div>
+
           </div>
 
         </div>
 
-        {/* COPYRIGHT */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-[#22262F] pt-7 text-left text-xs leading-6 text-[#8E96A4] md:flex-row md:items-center md:justify-between">
 
-          <p>
-            © {new Date().getFullYear()} AUSHIELD — Part of{' '}
-            {OFFICIAL_CONTACT.parentCompany}. All rights reserved.
+        {/* COPYRIGHT SECTION */}
+        <div className="mt-9 flex flex-col justify-between gap-3 border-t border-[#1E222A] pt-5 text-xs text-[#737D8D] sm:flex-row sm:items-center">
+
+          <p className="leading-5">
+            © {new Date().getFullYear()} AUSHIELD. A brand of {OFFICIAL_CONTACT.parentCompany} All rights reserved.
           </p>
 
-          <p className="font-medium tracking-wide text-[#F97316]">
-            Technology. Digital Growth. Innovation.
-          </p>
+          <div className="flex flex-wrap items-center gap-5">
+
+            <button
+              type="button"
+              onClick={() => onNavigate('/privacy-policy')}
+              className="transition-colors hover:text-[#F97316]"
+            >
+              Privacy Policy
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('/terms-and-conditions')}
+              className="transition-colors hover:text-[#F97316]"
+            >
+              Terms & Conditions
+            </button>
+
+          </div>
 
         </div>
 
       </div>
+
     </footer>
   );
 }
